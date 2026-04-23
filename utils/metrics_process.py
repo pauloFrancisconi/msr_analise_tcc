@@ -20,8 +20,8 @@ def parse_git_log(log):
                     "files": []
                 }
 
-        elif line.strip():
-            parts = line.split()
+        elif line.strip() and current:
+            parts = line.split("\t")
 
             if len(parts) == 3:
                 added, deleted, file = parts
@@ -67,7 +67,8 @@ def compute_process_metrics(commits):
             try:
                 loc_added += int(added) if added != "-" else 0
                 loc_deleted += int(deleted) if deleted != "-" else 0
-            except:
+            except Exception as e:
+                print(f"Erro parsing LOC: {e}")
                 continue
 
     return {
@@ -94,4 +95,4 @@ def compute_change_coupling(commits):
             pair = tuple(sorted([f1, f2]))
             coupling[pair] += 1
 
-    return len(coupling)
+    return sum(coupling.values())

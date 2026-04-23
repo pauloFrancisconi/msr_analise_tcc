@@ -11,8 +11,11 @@ for repo in REPOS:
 
     print(f"\nAnalisando {name}...")
     
-    repo_results = analyze_repo(path, name)
-    results.extend(repo_results)
+    try:
+        repo_results = analyze_repo(path, name)
+        results.extend(repo_results)
+    except Exception as e:
+        print(f"❌ Erro no repo {name}: {e}")
 
 # cria dataframe final
 df = pd.DataFrame(results)

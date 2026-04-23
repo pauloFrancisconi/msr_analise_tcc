@@ -13,7 +13,7 @@ def build_module_map(repo_path):
                 path = os.path.join(root, f)
 
                 name = os.path.splitext(f)[0]
-                module_map[name] = path
+                module_map.setdefault(name, []).append(path)
 
     return module_map
 
@@ -36,8 +36,8 @@ def extract_dependencies(file_path):
             content
         ))
 
-    except:
-        pass
+    except Exception as e:
+        print(f"Erro lendo {file_path}: {e}")
 
     return deps
 
@@ -59,7 +59,8 @@ def build_dependency_graph(repo_path):
                 dep_name = dep.split(".")[0]  # pega módulo base
 
                 if dep_name in module_map:
-                    graph[path].add(module_map[dep_name])
+                    for p in module_map[dep_name]:
+                        graph[path].add(p)
 
     return graph
 

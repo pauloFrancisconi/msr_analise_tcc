@@ -21,19 +21,20 @@ for repo in REPOS:
     if not os.path.exists(path):
         print(f"Clonando {repo}...")
 
-        result = subprocess.run(
+    try:
+        subprocess.run(
             ["git", "clone", repo, path],
-            text=True
+            text=True,
+            check=True
         )
+        print(f"✔ Clonado em {path}\n")
 
-        print("Return code:", result.returncode)
+    except subprocess.CalledProcessError as e:
+        print(f"❌ Erro ao clonar {repo}")
+        print(f"Return code: {e.returncode}")
+        print(f"Cmd: {e.cmd}")
 
-        if result.returncode == 0:
-            print(f"✔ Clonado em {path}\n")
-        else:
-            print("❌ Erro ao clonar")
-
-    else:
-        print(f"{name} já existe\n")
+else:
+    print(f"{name} já existe\n")
 
 print("Script finalizado")

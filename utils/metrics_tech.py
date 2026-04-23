@@ -20,8 +20,11 @@ def compute_tech_metrics(repo_path, commits):
 
     for root, _, files in os.walk(repo_path):
         for f in files:
+
+            VALID_LANGS = {"py", "js", "ts", "java", "php"}
             ext = f.split(".")[-1]
-            languages.add(ext)
+            if ext in VALID_LANGS:
+                languages.add(ext)      
 
     for c in commits:
         if any(any(k in file.lower() for k in TECH_KEYWORDS)
