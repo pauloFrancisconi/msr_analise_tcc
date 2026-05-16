@@ -27,10 +27,10 @@ for repo in REPOS:
             text=True,
             check=True
         )
-        print(f"✔ Clonado em {path}\n")
+        print(f"Clonado em {path}\n")
 
     except subprocess.CalledProcessError as e:
-        print(f"❌ Erro ao clonar {repo}")
+        print(f"Erro ao clonar {repo}")
         print(f"Return code: {e.returncode}")
         print(f"Cmd: {e.cmd}")
 

@@ -10,7 +10,9 @@ from utils.metrics_structure import build_dependency_graph, compute_structure_me
 from utils.metrics_tech import compute_tech_metrics
 
 
-# 🔹 parse de versão (semver simplificado)
+
+
+#  parse de versão (semver simplificado)
 def parse_version(tag):
     match = re.match(r'^v?(\d+)\.(\d+)\.(\d+)$', tag)
     if not match:
@@ -23,7 +25,7 @@ def parse_version(tag):
     return (major, minor, patch)
 
 
-# 🔹 filtra apenas majors reais (X.0.0)
+#  filtra apenas majors reais (X.0.0)
 def filter_major_tags(tags):
     major_tags = []
 
@@ -52,7 +54,7 @@ def analyze_repo(repo_path, name):
     print(f"{name}: {len(major_tags)} major releases encontradas")
 
     if not major_tags:
-        print(f"⚠️ Nenhuma major release válida encontrada em {name}")
+        print(f"Nenhuma major release válida encontrada em {name}")
         return results
 
     try:
@@ -60,7 +62,7 @@ def analyze_repo(repo_path, name):
             print(f"→ {name} | {tag}")
 
             try:
-                # 🔹 histórico até a release
+                #  histórico até a release
                 commits = get_commits(repo_path, ref=tag)
 
                 print("DEBUG process fn:", type(compute_process_metrics))
@@ -69,12 +71,14 @@ def analyze_repo(repo_path, name):
                 print("DEBUG coupling fn:", type(compute_change_coupling))
                 coupling = compute_change_coupling(commits)
 
-                # 🔹 estado do código na release
+                #  estado do código na release
                 checkout_tag(repo_path, tag)
 
                 graph = build_dependency_graph(repo_path)
                 print("DEBUG structure fn:", type(compute_structure_metrics))
                 structure = compute_structure_metrics(graph)
+
+                
 
                 print("DEBUG tech fn:", type(compute_tech_metrics))
                 tech = compute_tech_metrics(repo_path, commits)
@@ -86,17 +90,18 @@ def analyze_repo(repo_path, name):
                     "change_coupling": coupling,
                     **structure,
                     **tech
+                
                 })
 
             except Exception as e:
-                print(f"❌ Erro na tag {tag}: {e}")
+                print(f"Erro na tag {tag}: {e}")
                 continue
 
     finally:
-        # 🔹 garante voltar pro estado original SEMPRE
+        #  garante voltar pro estado original SEMPRE
         try:
             checkout_main(repo_path)
         except Exception as e:
-            print(f"⚠️ Falha ao voltar para main/master: {e}")
+            print(f"Falha ao voltar para main/master: {e}")
 
     return results

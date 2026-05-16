@@ -31,4 +31,4 @@ def checkout_main(repo_path):
         except:
             continue
 
-    print("⚠️ Não conseguiu voltar para main/master")
+    print(" Não conseguiu voltar para main/master")
