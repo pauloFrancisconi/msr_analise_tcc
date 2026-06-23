@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Se você utilizar este software ou o dataset gerado, por favor cite-o conforme os metadados abaixo."
+title: "Evolução da Complexidade Arquitetural em Aplicações Web Open Source: pipeline de mineração de repositórios e dataset"
+abstract: >-
+  Pipeline automatizado em Python para mineração de repositórios de software (MSR)
+  que coleta, por release, métricas evolutivas, estruturais e tecnológicas de
+  aplicações web open source, organizando-as em um dataset tabular (data/metrics.csv).
+  Artefato do Projeto Final de Curso em Engenharia de Software (UniSATC, 2026).
+type: software
+authors:
+  - family-names: Guzzatti
+    given-names: Gabriel Rona
+    email: gabrielguzzatti@gmail.com
+    affiliation: "Centro Universitário UniSATC"
+  - family-names: Francisconi
+    given-names: Paulo Ronchi
+    email: pauloffrancisconi@gmail.com
+    affiliation: "Centro Universitário UniSATC"
+contact:
+  - family-names: Francisconi
+    given-names: Paulo Ronchi
+    email: pauloffrancisconi@gmail.com
+repository-code: "https://github.com/pauloFrancisconi/msr_analise_tcc"
+url: "https://github.com/pauloFrancisconi/msr_analise_tcc"
+license: MIT
+version: "1.0.0"
+date-released: "2026-05-16"
+keywords:
+  - "mining software repositories"
+  - "evolução arquitetural"
+  - "métricas de software"
+  - "complexidade arquitetural"
+  - "aplicações web open source"

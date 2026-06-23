@@ -11,5 +11,6 @@ dependencies = [
     "networkx>=3.6.1",
     "pandas>=3.0.2",
     "requests>=2.33.1",
+    "seaborn>=0.13.2",
     "setuptools==80.10.2",
 ]
